@@ -3,10 +3,9 @@
 class Lexer:
     def __init__(self, text):
         self.text = text
-
     operator_dict = {
         '+': 1,
-        '-': 1,
+        '-': 1.5,
         '*': 2,
         '/': 2,
         '^': 3,
@@ -23,7 +22,6 @@ class Lexer:
     def tokenize(self):
 
         token_list = []
-
         for i in self.text:
             if i in self.operator_dict.keys():
                 token_list.append(self.operator_dict[i])
