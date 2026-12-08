@@ -1,26 +1,44 @@
-from email._header_value_parser import TokenList
-
 from Lexer import Lexer
-
+from Operations import Operator
 
 class Parser:
     def __init__(self,text):
         self.text = text.strip()
 
 
-    @staticmethod
-    def parse(self, text):
-        pass
 
     def lexer(self):
         lexer = Lexer(self.text)
         Token_list = lexer.tokenize()
         return Token_list
 
-    def operators(self):
+    def Regular(self,token_list, i):
+        if token_list[i] >0 and token_list[i-1] == 0 and token_list[i+1] == 0:
+            return True
+        else:
+            return False
+
+    @staticmethod
+    def parse(self,text):
         token_list = self.lexer()
+        operator = self.Operator()
+        regular = self.Regular()
+        count = 0
+        max = 0
+
         for i in token_list:
-            if token_list[i] == "+" and token_list[i-1] == "0" and token_list[i+1] == "0":
+            if i == 8:
+                count += 1
+                max = i
+
+            elif i>=8 and count > 0:
+                count += 1
+                token_list[i] += count
+                max = i
+
+
+
+
 
 
 
