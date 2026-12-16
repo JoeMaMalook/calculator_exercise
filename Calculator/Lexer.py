@@ -1,24 +1,7 @@
-
 class Lexer:
-    def __init__(self, text):
+    def __init__(self, text, operator_dict):
         self.text = text
-
-
-    operator_dict = {
-        '+': 1,
-        '-': 1,
-        '*': 2,
-        '/': 2,
-        '^': 3,
-        '%': 4,
-        '$': 5,
-        '&': 5,
-        '@': 5,
-        '~': 6,
-        '!': 6,
-        '(': 7,
-        ')': 8,
-    }
+        self.operator_dict = operator_dict
 
     def tokenize(self):
         count = 0
@@ -29,20 +12,4 @@ class Lexer:
             else:
                 token_list.append(0)
 
-
-        for i in range(len(token_list)):
-            if token_list[i] == 7:
-                count += 1
-                token_list[i] = 10 + count
-
-            elif token_list[i] == 8:
-                count -= 1
-                token_list[i] = 10 + count + 1
-
         return token_list
-
-
-if __name__ == '__main__':
-    lexer = Lexer(['12','+','3','/','7','(','(','(',')',')','(',')',')'])
-    a = lexer.tokenize()
-    print(a)

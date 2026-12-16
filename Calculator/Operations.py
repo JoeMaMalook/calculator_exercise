@@ -1,30 +1,30 @@
-
-
 class Operator:
-
-    def __init__(self, a , b):
-        self.a = float(a)
-        self.b = float(b)
-
-    def add(self ,a , b):
+    @staticmethod
+    def add(a , b):
         return a + b
 
-    def sub(self ,a , b):
+    @staticmethod
+    def sub(a , b):
         return a - b
 
-    def mul(self ,a , b):
+    @staticmethod
+    def mul(a , b):
         return a * b
 
-    def div(self ,a , b):
+    @staticmethod
+    def div(a , b):
         return a / b
 
-    def mod(self ,a , b):
+    @staticmethod
+    def mod(a , b):
         return a % b
 
-    def pow(self ,a , b):
+    @staticmethod
+    def pow(a , b):
         return a ** b
 
-    def max(self ,a , b):
+    @staticmethod
+    def max(a , b):
         if a > b:
             return a
         elif a < b:
@@ -32,7 +32,8 @@ class Operator:
         else:
             return a
 
-    def min(self ,a , b):
+    @staticmethod
+    def min(a , b):
         if a < b:
             return a
         elif a > b:
@@ -40,6 +41,7 @@ class Operator:
         else:
             return a
 
-    def avg(self ,a , b):
+    @staticmethod
+    def avg(a , b):
         return (a + b) / 2.0
 

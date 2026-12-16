@@ -1,7 +1,6 @@
 
 class LeftUnaryOperators:
-    def __init__(self, op1):
-        self.op1 = op1
-
-    def tilda(self ,op1):
+    @staticmethod
+    def tilda(op1):
+        op1 = int(op1)
         return (op1 * (-1))

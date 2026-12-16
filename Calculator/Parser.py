@@ -1,26 +1,10 @@
 from Operations import Operator
-from Lexer import Lexer
 
 class Parser:
-    def __init__(self,text, token_list):
+    def __init__(self,text, operator_dict):
         self.text = text
-        self.token_list = token_list
+        self.operator_dict = operator_dict
 
-    operator_dict = {
-        '+': 1,
-        '-': 1,
-        '*': 2,
-        '/': 2,
-        '^': 3,
-        '%': 4,
-        '$': 5,
-        '&': 5,
-        '@': 5,
-        '~': 6,
-        '!': 6,
-        '(': 7,
-        ')': 8,
-    }
 
     @staticmethod
     def to_list(text:list[str]) -> list[str]:
@@ -29,68 +13,80 @@ class Parser:
             Text.append(char)
         return Text
 
+
     @staticmethod
-    def unite_numbers(text:list[str], operator_dict):
-        first = None
-        last = first
-        count = 10
-        sum = 0
+    def unite_numbers(text:list[str], operator_dict:dict[str, int]) -> list[str]:
         text = Parser.to_list(text)
-        dotflag = False
+        i = 0
+        while(i < len(text)):
+            if text[i] in operator_dict:
+                i += 1
+                continue
 
-        for i in range(len(text)):
-            if dotflag == False:
-                if text[i] not in operator_dict:
-                    if first == None:
-                        first = i
+            dotflag = False
+            first = None
+            last = first
+            count = 10
+            sum = 0
 
-                    if text[i] == '.':
-                        dotflag = True
-                        continue
+            for j in range(i, len(text)):
+                if dotflag == False:
+                    if text[j] not in operator_dict:
+                        if first == None:
+                            first = j
 
-                    sum *= 10
-                    sum += int(text[i])
+                        if text[j] == '.':
+                            dotflag = True
+                            continue
 
-                    if i + 1 == len(text):
-                        last = len(text)
+                        sum *= 10
+                        sum += int(text[j])
+
+                        if j + 1 == len(text):
+                            last = len(text)
+                            break
+
+                        elif text[j + 1] in operator_dict:
+                            last = j + 1
+                            break
+
+                if dotflag == True:
+                    if text[j] not in operator_dict:
+                        sum += int(text[j]) / count
+                        count *= 10
+                    elif text[j] in operator_dict:
+                        last = j
                         break
 
-                    elif text[i + 1] in operator_dict:
-                        last = i + 1
-                        break
-
-            if dotflag == True:
-                if text[i] not in operator_dict:
-                    sum += int(text[i]) / count
-                    count *= 10
-                elif text[i] in operator_dict:
-                    last = i
-                    break
-
-        if first is not None:
-            if last is None:
-                last = len(text)
-            temp = text[last:]
-            text = text[:first]
-            sum = str(sum)
-            text.append(sum)
-            text.extend(temp)
-            return text
-        else:
-            return text
+            if first is not None:
+                if last is None:
+                    last = len(text)
+                temp = text[last:]
+                text = text[:first]
+                sum = str(sum)
+                text.append(sum)
+                text.extend(temp)
+                i = first+1
+            else:
+                i += 1
+        return text
 
 
-    @staticmethod
-    def infix_to_postfix(text: list[str], operator_dict: dict[str, int]) -> list[str]:
+
+    def infix_to_postfix(self) -> list[str]:
+        #based on shaunting yard algorithm
+        operator_dict = self.operator_dict
+
         postfix = []
         stack = []
+        text = Parser.unite_numbers(self.text, operator_dict)
 
         left_unary = {'~'}
         right_unary = {'!'}
         right_associative = {'^'} | left_unary
 
         for token in text:
-            if token.isalnum():
+            if token not in operator_dict:
                 postfix.append(token)
             elif token == '(':
                 stack.append(token)
@@ -126,10 +122,4 @@ class Parser:
             postfix.append(stack.pop())
 
         return postfix
-
-
-if __name__ == '__main__':
-    Parser = Parser('8*4+2--4',[0,2,0,1,0])
-    num = Parser.unite_numbers(Parser.text, Parser.operator_dict)
-    print(Parser.infix_to_postfix(num, Parser.operator_dict))
 
