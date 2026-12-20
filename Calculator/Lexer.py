@@ -3,7 +3,7 @@ class Lexer:
         self.text = text
         self.operator_dict = operator_dict
 
-    def tokenize(self):
+    def tokenize(self) -> list[int]:
         count = 0
         token_list = []
         for i in self.text:

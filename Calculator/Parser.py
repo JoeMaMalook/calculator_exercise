@@ -6,18 +6,9 @@ class Parser:
         self.text = text
         self.operator_dict = operator_dict
 
-
-    @staticmethod
-    def to_list(text:list[str]) -> list[str]:
-        Text = []
-        for char in text:
-            Text.append(char)
-        return Text
-
-
     @staticmethod
     def unite_numbers(text:list[str], operator_dict:dict[str, int]) -> list[str]:
-        text = Parser.to_list(text)
+        text = list(text)
         i = 0
         while(i < len(text)):
             if text[i] in operator_dict:
@@ -79,8 +70,7 @@ class Parser:
 
         postfix = []
         stack = []
-        text = Parser.to_list(self.text)
-        text = Parser.unite_numbers(text, operator_dict)
+        text = Parser.unite_numbers(self.text, operator_dict)
         text = MinusPipeline.run_all(text, operator_dict)
 
         left_unary = {'~'}
@@ -101,7 +91,7 @@ class Parser:
                 while (
                         stack
                         and stack[-1] != '('
-                        and operator_dict[token] < operator_dict[stack[-1]]
+                        and operator_dict[token] <= operator_dict[stack[-1]]
                 ):
                     postfix.append(stack.pop())
                 postfix.append(token)

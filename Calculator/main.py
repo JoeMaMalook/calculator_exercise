@@ -28,7 +28,7 @@ class Main:
         self.text = parse.infix_to_postfix()
         return self.text
 
-    def Lexer(self) -> list[str]:
+    def Lexer(self) -> list[int]:
         lexer = Lexer(self.text, self.operator_dict)
         token_list = lexer.tokenize()
         return token_list
@@ -39,7 +39,15 @@ class Main:
         calc = calculator(self.text, token_list)
         return calc.calculate()
 
+    @staticmethod
+    def kelet():
+        kelet = str(input("tagil:"))
+        return kelet
 
 if __name__ == "__main__":
-    Text = Main('2*-(3+4)')
-    print(Text.run_calculator())
+    targil = Main.kelet()
+    try:
+        result = Main(targil).run_calculator()
+        print(f"solution: {result}")
+    except (ValueError, SyntaxError, ZeroDivisionError) as err:
+        print(f"error: {err}")

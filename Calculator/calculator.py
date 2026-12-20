@@ -3,7 +3,7 @@ from right_unary_operators import RightUnaryOperators as right_unary
 from left_unary_operators import LeftUnaryOperators as left_unary
 
 class calculator:
-    def __init__(self, text:list[str], token_list:list[str]):
+    def __init__(self, text:list[str], token_list:list[int]):
         self.text = text
         self.token_list = token_list
 
@@ -36,7 +36,7 @@ class calculator:
             op1 = result.pop()
             func = left_oonary_dict[operator]
             return func(op1)
-        return 0
+        raise ValueError(f"Unknown operator: {operator}")
 
     def calculate(self):
         result = []
