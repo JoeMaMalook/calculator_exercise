@@ -39,6 +39,7 @@ class Main:
         calc = calculator(self.text, token_list)
         return calc.calculate()
 
+
 if __name__ == "__main__":
-    Text = Main('~3.65465143584!')
+    Text = Main('2*-(3+4)')
     print(Text.run_calculator())

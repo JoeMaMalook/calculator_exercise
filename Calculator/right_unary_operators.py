@@ -7,3 +7,4 @@ class RightUnaryOperators:
         for i in range(1, op1 + 1):
             sum += i
         return sum
+

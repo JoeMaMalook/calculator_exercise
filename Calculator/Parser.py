@@ -1,4 +1,5 @@
 from Operations import Operator
+from minuspipeline import MinusPipeline
 
 class Parser:
     def __init__(self,text, operator_dict):
@@ -72,18 +73,19 @@ class Parser:
         return text
 
 
-
     def infix_to_postfix(self) -> list[str]:
         #based on shaunting yard algorithm
         operator_dict = self.operator_dict
 
         postfix = []
         stack = []
-        text = Parser.unite_numbers(self.text, operator_dict)
+        text = Parser.to_list(self.text)
+        text = Parser.unite_numbers(text, operator_dict)
+        text = MinusPipeline.run_all(text, operator_dict)
 
         left_unary = {'~'}
         right_unary = {'!'}
-        right_associative = {'^'} | left_unary
+        right_associative = left_unary
 
         for token in text:
             if token not in operator_dict:
@@ -122,4 +124,5 @@ class Parser:
             postfix.append(stack.pop())
 
         return postfix
+
 
