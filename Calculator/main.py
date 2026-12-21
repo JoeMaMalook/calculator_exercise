@@ -2,6 +2,7 @@ from Lexer import Lexer
 from Parser import Parser
 from calculator import calculator
 from const_operators import *
+from exceptions import *
 
 
 
@@ -38,9 +39,6 @@ if __name__ == "__main__":
         try:
             result = Main(targil).run_calculator()
             print(f"solution: {result}")
-        except (ValueError, SyntaxError, ZeroDivisionError) as err:
-            print(f"error: {err}")
 
         except KeyboardInterrupt as err:
-            print(f"error: {err}")
-            break
+            raise StopCalculatorException()

@@ -14,6 +14,7 @@ CLOSE_PAREN = ')'
 DOT = '.'
 SIGN_MINUS = 's-minus'
 UNARY_MINUS = 'u-minus'
+HASHTAG = '#'
 
 Operator_Dict = {
     PLUS: 1,
@@ -28,6 +29,7 @@ Operator_Dict = {
     AVG: 5,
     TILDA: 6,
     FACTORIAL: 6,
+    HASHTAG: 6,
     UNARY_MINUS: 7,
     OPEN_PAREN: 7,
     CLOSE_PAREN: 7,

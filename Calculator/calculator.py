@@ -2,6 +2,7 @@ from Operations import Operator as binary
 from right_unary_operators import RightUnaryOperators as right_unary
 from left_unary_operators import LeftUnaryOperators as left_unary
 from minus_variations import MinusVariations
+from exceptions import *
 
 
 class calculator:
@@ -18,30 +19,30 @@ class calculator:
 
         if operator in left_unary_dict:
             if len(result) < 1:
-                raise ValueError(f"Missing operand for left unary operator: {operator}")
+                raise InvalidExpression(f"Missing operand for left unary operator: {operator}")
             op1 = result.pop()
             return left_unary_dict[operator](op1)
 
         elif operator in right_unary_dict:
             if len(result) < 1:
-                raise ValueError(f"Missing operand for right unary operator: {operator}")
+                raise InvalidExpression(f"Missing operand for right unary operator: {operator}")
             op1 = result.pop()
             return right_unary_dict[operator](op1)
 
         elif operator in minus_variations_dict:
-            if len(result) < 2:
-                raise ValueError(f"Missing operand for minus variation operator: {operator}")
+            if len(result) < 1:
+                raise InvalidExpression(f"Missing operand for minus variation operator: {operator}")
             op1 = result.pop()
             return minus_variations_dict[operator](op1)
 
         elif operator in binary_dict:
             if len(result) < 2:
-                raise ValueError(f"Missing operands for binary operator: {operator}")
+                raise InvalidExpression(f"Missing operands for binary operator: {operator}")
             op2 = result.pop()
             op1 = result.pop()
             return binary_dict[operator](op1, op2)
 
-        raise ValueError(f"Unknown operator: {operator}")
+        raise InvalidExpression(f"Unknown operator: {operator}")
 
     def calculate(self):
         result = []
@@ -57,5 +58,5 @@ class calculator:
             i += 1
 
         if not result:
-            raise ValueError("Empty expression result")
+            raise InvalidExpression("Empty expression result")
         return result.pop()

@@ -16,6 +16,33 @@ class RightUnaryOperators:
         return total
 
     @staticmethod
+    def hashtag(op1):
+        original = float(op1)
+        op1 = list(str(op1))
+        result = 0.0
+        if original < 0:
+            op1[0] = 0
+            for i in op1:
+                if i == DOT:
+                    continue
+                else:
+                    result += float(i)
+            if result.is_integer():
+                result = int(result)
+            return result * (-1)
+        else:
+            for i in op1:
+                if i == DOT:
+                    continue
+                else:
+                    result += float(i)
+            if result.is_integer():
+                result = int(result)
+            return result
+
+
+    @staticmethod
     def return_right_unary_dict():
-        right_unary_dict = {FACTORIAL: RightUnaryOperators.factorial}
+        right_unary_dict = {FACTORIAL: RightUnaryOperators.factorial,
+                            HASHTAG: RightUnaryOperators.hashtag}
         return right_unary_dict
