@@ -1,3 +1,5 @@
+from const_operators import *
+
 class Operator:
     @staticmethod
     def add(a , b):
@@ -44,4 +46,18 @@ class Operator:
     @staticmethod
     def avg(a , b):
         return (a + b) / 2.0
+
+
+    @staticmethod
+    def return_binary_dict():
+        binary_dict = {PLUS: Operator.add,
+                       MINUS: Operator.sub,
+                       MUL: Operator.mul,
+                       DIV: Operator.div,
+                       MOD: Operator.mod,
+                       POW: Operator.pow,
+                       MAX: Operator.max,
+                       MIN: Operator.min,
+                       AVG: Operator.avg,}
+        return binary_dict
 

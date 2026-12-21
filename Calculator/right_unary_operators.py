@@ -1,12 +1,21 @@
+from const_operators import *
 
 class RightUnaryOperators:
     @staticmethod
     def factorial(op1):
-        sum = 0
         op1 = int(op1)
-        if op1 <0:
-            raise ValueError("factorial is not defined to negative numbers")
-        for i in range(1, op1 + 1):
-            sum += i
-        return sum
+        if op1 < 0:
+            raise ValueError("factorial is not defined for negative numbers")
+        if op1 == 0:
+            return 1
+        total = 1
+        i = 2
+        while i <= op1:
+            total *= i
+            i += 1
+        return total
 
+    @staticmethod
+    def return_right_unary_dict():
+        right_unary_dict = {FACTORIAL: RightUnaryOperators.factorial}
+        return right_unary_dict

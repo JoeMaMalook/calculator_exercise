@@ -1,57 +1,61 @@
 from Operations import Operator as binary
 from right_unary_operators import RightUnaryOperators as right_unary
 from left_unary_operators import LeftUnaryOperators as left_unary
+from minus_variations import MinusVariations
+
 
 class calculator:
-    def __init__(self, text:list[str], token_list:list[int]):
+    def __init__(self, text: list[str], token_list: list[int]):
         self.text = text
         self.token_list = token_list
 
     @staticmethod
     def match_operator(operator, result):
-        binary_dict = {
-            "+": binary.add,
-            "-": binary.sub,
-            "*": binary.mul,
-            "/": binary.div,
-            "^": binary.pow,
-            "%": binary.mod,
-            "$": binary.max,
-            "&": binary.min,
-            "@": binary.avg,
-        }
-        right_oonary_dict = {"!": right_unary.factorial}
-        left_oonary_dict = {"~": left_unary.tilda}
+        binary_dict = binary.return_binary_dict()
+        right_unary_dict = right_unary.return_right_unary_dict()
+        left_unary_dict = left_unary.return_left_unary_dict()
+        minus_variations_dict = MinusVariations.return_minus_variations_dict()
 
-        if operator in binary_dict:
+        if operator in left_unary_dict:
+            if len(result) < 1:
+                raise ValueError(f"Missing operand for left unary operator: {operator}")
+            op1 = result.pop()
+            return left_unary_dict[operator](op1)
+
+        elif operator in right_unary_dict:
+            if len(result) < 1:
+                raise ValueError(f"Missing operand for right unary operator: {operator}")
+            op1 = result.pop()
+            return right_unary_dict[operator](op1)
+
+        elif operator in minus_variations_dict:
+            if len(result) < 2:
+                raise ValueError(f"Missing operand for minus variation operator: {operator}")
+            op1 = result.pop()
+            return minus_variations_dict[operator](op1)
+
+        elif operator in binary_dict:
+            if len(result) < 2:
+                raise ValueError(f"Missing operands for binary operator: {operator}")
             op2 = result.pop()
             op1 = result.pop()
-            func = binary_dict[operator]
-            return func(op1, op2)
-        elif operator in right_oonary_dict:
-            op1 = result.pop()
-            func = right_oonary_dict[operator]
-            return func(op1)
-        elif operator in left_oonary_dict:
-            op1 = result.pop()
-            func = left_oonary_dict[operator]
-            return func(op1)
+            return binary_dict[operator](op1, op2)
+
         raise ValueError(f"Unknown operator: {operator}")
 
     def calculate(self):
         result = []
-
-        for i in range(len(self.text)):
+        i = 0
+        while i < len(self.text):
             if self.token_list[i] == 0:
                 result.append(float(self.text[i]))
             elif self.token_list[i] > 0:
                 calc_value = self.match_operator(self.text[i], result)
-                if calc_value.is_integer() == True:
+                if isinstance(calc_value, float) and calc_value.is_integer():
                     calc_value = int(calc_value)
-                    result.append(calc_value)
-                else:
-                    result.append(calc_value)
+                result.append(calc_value)
+            i += 1
 
-
-        answer = result.pop()
-        return answer
+        if not result:
+            raise ValueError("Empty expression result")
+        return result.pop()

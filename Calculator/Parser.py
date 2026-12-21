@@ -1,5 +1,9 @@
-from Operations import Operator
+from minus_variations import MinusVariations
 from minuspipeline import MinusPipeline
+from right_unary_operators import RightUnaryOperators
+from left_unary_operators import LeftUnaryOperators
+from const_operators import *
+
 
 class Parser:
     def __init__(self,text, operator_dict):
@@ -27,7 +31,7 @@ class Parser:
                         if first == None:
                             first = j
 
-                        if text[j] == '.':
+                        if text[j] == DOT:
                             dotflag = True
                             continue
 
@@ -71,26 +75,27 @@ class Parser:
         postfix = []
         stack = []
         text = Parser.unite_numbers(self.text, operator_dict)
-        text = MinusPipeline.run_all(text, operator_dict)
+        text = MinusPipeline.determine_minus(text)
 
-        left_unary = {'~'}
-        right_unary = {'!'}
-        right_associative = left_unary
+        minus_variations = MinusVariations.return_minus_variations_dict()
+        left_unary = LeftUnaryOperators.return_left_unary_dict()
+        right_unary = RightUnaryOperators.return_right_unary_dict()
+        right_associative = left_unary | minus_variations
 
         for token in text:
             if token not in operator_dict:
                 postfix.append(token)
-            elif token == '(':
+            elif token == OPEN_PAREN:
                 stack.append(token)
-            elif token == ')':
-                while stack and stack[-1] != '(':
+            elif token == CLOSE_PAREN:
+                while stack and stack[-1] != OPEN_PAREN:
                     postfix.append(stack.pop())
-                if stack and stack[-1] == '(':
+                if stack and stack[-1] == OPEN_PAREN:
                     stack.pop()
             elif token in right_unary:
                 while (
                         stack
-                        and stack[-1] != '('
+                        and stack[-1] != OPEN_PAREN
                         and operator_dict[token] <= operator_dict[stack[-1]]
                 ):
                     postfix.append(stack.pop())
@@ -98,7 +103,7 @@ class Parser:
             elif token in operator_dict:
                 while (
                         stack
-                        and stack[-1] != '('
+                        and stack[-1] != OPEN_PAREN
                         and (
                                 operator_dict[token] < operator_dict[stack[-1]]
                                 or (
@@ -112,7 +117,6 @@ class Parser:
 
         while stack:
             postfix.append(stack.pop())
-
         return postfix
 
 
