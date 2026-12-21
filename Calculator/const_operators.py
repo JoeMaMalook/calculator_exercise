@@ -19,7 +19,7 @@ HASHTAG = '#'
 Operator_Dict = {
     PLUS: 1,
     MINUS: 1,
-    SIGN_MINUS: 2,
+    UNARY_MINUS: 2,
     MUL: 2,
     DIV: 2,
     POW: 3,
@@ -30,7 +30,5 @@ Operator_Dict = {
     TILDA: 6,
     FACTORIAL: 6,
     HASHTAG: 6,
-    UNARY_MINUS: 7,
-    OPEN_PAREN: 7,
-    CLOSE_PAREN: 7,
+    SIGN_MINUS: 7,
 }

@@ -1,2 +1,225 @@
+from const_operators import *
+from Operations import Operator
+from exceptions import *
+from right_unary_operators import RightUnaryOperators
+from left_unary_operators import LeftUnaryOperators
+
 class Validation:
-    pass
+    def __init__(self, text, operator_dict):
+        self.text = text
+        self.operator_dict = operator_dict
+
+    @staticmethod
+    def _check_empty(text: str) -> bool:
+        if text == "":
+            raise InvalidExpression("Empty text")
+        else:
+            return True
+
+    @staticmethod
+    def _check_spaces_and_tabs(text:str) -> bool:
+        for char in text:
+            if char == " ":
+                return False
+        return True
+
+    @staticmethod
+    def _check_multiple_dots(text: str) -> bool:
+        has_dot = False
+        i = 0
+        while i < len(text):
+            char = text[i]
+            if char == DOT:
+                if has_dot:
+                    raise InvalidExpression("A number cannot have multiple decimal dots")
+                has_dot = True
+                prev_char = text[i - 1] if i > 0 else None
+                next_char = text[i + 1] if i + 1 < len(text) else None
+                if (prev_char is None or prev_char not in "0123456789") and (
+                        next_char is None or next_char not in "0123456789"
+                ):
+                    raise InvalidExpression("only decimal point is invalid")
+            elif char not in "0123456789":
+                has_dot = False
+            i += 1
+        return True
+
+
+    @staticmethod
+    def _char_valid(text: str, operator_dict) -> bool:
+        flag = True
+        for char in text:
+            if not( char in operator_dict or char in "0123456789."):
+                flag = False
+        return flag
+
+    @staticmethod
+    def _check_parenthesis(text: str, operator_dict) -> bool:
+        flag = True
+        count = 0
+        i = 0
+        while i < len(text):
+            prev_char = text[i - 1] if i > 0 else None
+            next_char = text[i + 1] if i + 1 < len(text) else None
+            if text[i] == OPEN_PAREN:
+                count += 1
+                if prev_char in "0123456789." or prev_char == CLOSE_PAREN:
+                    raise MathErrorException("cannot have an opening parenthesis without an operator before")
+            elif text[i] == CLOSE_PAREN:
+                if next_char in "0123456789." or next_char == OPEN_PAREN:
+                    raise MathErrorException("cannot have a closing parenthesis without an operator before")
+                if count == 0:
+                    flag = False
+                else:
+                    count -= 1
+                if prev_char == OPEN_PAREN:
+                    raise MathErrorException("cannot have an empty parenthesis")
+            i +=1
+        if count == 0:
+            return flag
+        else:
+            flag = False
+            return flag
+
+    @staticmethod
+    def _check_multiple_tilda(text: str, operator_dict) -> bool:
+        flag = True
+        count = 0
+        for char in text:
+            if char == TILDA and count == 0:
+                count += 1
+            elif char == TILDA and count > 0:
+                flag = False
+                break
+            if char in "0123456789.":
+                count = 0
+            else:
+                count = 0
+        return flag
+
+    @staticmethod
+    def _check_tilda_placement(text: str) -> bool:
+        flag = False
+        i = 0
+
+        while i < len(text):
+            if text[i] == MINUS and (i == 0 or text[i - 1] == OPEN_PAREN or flag):
+                flag = True
+            elif text[i] == TILDA and flag:
+                raise InvalidExpression("Tilda cannot come after an unary minus")
+            else:
+                flag = False
+            i += 1
+        return True
+
+    @staticmethod
+    def _before_binary(text: str) -> bool:
+        binary_ops = Operator.return_binary_dict()
+        right_unary = RightUnaryOperators.return_right_unary_dict()
+        i = 0
+        while i < len(text):
+            char = text[i]
+            if char in binary_ops and char != MINUS:
+                prev_char = text[i - 1] if i > 0 else None
+                if prev_char is None or not (
+                        prev_char in "0123456789."
+                        or prev_char == CLOSE_PAREN
+                        or prev_char in right_unary
+                ):
+                    raise InvalidExpression(f"'{prev_char}' before binary operator '{char}' is invalid")
+            i += 1
+        return True
+
+    @staticmethod
+    def _after_binary(text: str) -> bool:
+        binary_ops = Operator.return_binary_dict()
+        left_unary = LeftUnaryOperators.return_left_unary_dict()
+        i = 0
+        while i < len(text):
+            char = text[i]
+            if char in binary_ops:
+                next_char = text[i + 1] if i + 1 < len(text) else None
+                if next_char is None or not (
+                        next_char in "0123456789."
+                        or next_char == OPEN_PAREN
+                        or next_char in left_unary
+                        or next_char == MINUS
+                ):
+                    raise InvalidExpression(f"'{next_char}' after binary operator '{char}' is invalid")
+            i += 1
+        return True
+
+    @staticmethod
+    def _binary_operators(text: str, operator_dict) -> bool:
+        for char in text:
+            if Validation._before_binary(text) and Validation._after_binary(text):
+                return True
+        return False
+
+    @staticmethod
+    def _check_right_unary(text: str, operator_dict=None) -> bool:
+        i = 0
+        while i < len(text):
+            char = text[i]
+            if char in RightUnaryOperators.return_right_unary_dict():
+                prev_char = text[i - 1] if i > 0 else None
+                next_char = text[i + 1] if i + 1 < len(text) else None
+                if (
+                        prev_char is None
+                        or prev_char == OPEN_PAREN
+                        or prev_char in Operator.return_binary_dict()
+                        or prev_char in LeftUnaryOperators.return_left_unary_dict()
+                ):
+                    raise InvalidExpression(f"'{prev_char}' before right unary operator '{char}' is invalid")
+
+                if next_char is not None and (
+                        next_char in "0123456789."
+                        or next_char == OPEN_PAREN
+                        or next_char in LeftUnaryOperators.return_left_unary_dict()
+                ):
+                    raise InvalidExpression(f"'{next_char}' after right unary operator '{char}' is invalid")
+
+            i += 1
+
+        return True
+
+    @staticmethod
+    def _check_left_unary(text: str) -> bool:
+        i = 0
+        while i < len(text):
+            char = text[i]
+            if char in LeftUnaryOperators.return_left_unary_dict():
+                prev_char = text[i - 1] if i > 0 else None
+                next_char = text[i + 1] if i + 1 < len(text) else None
+                if prev_char is not None and (
+                        prev_char in "0123456789."
+                        or prev_char == CLOSE_PAREN
+                        or prev_char in RightUnaryOperators.return_right_unary_dict()
+                ):
+                    raise InvalidExpression(f"'{prev_char}' before left unary operator '{char}' is invalid")
+                if (
+                        next_char is None
+                        or next_char == CLOSE_PAREN
+                        or next_char in RightUnaryOperators.return_right_unary_dict()
+                        or (next_char in Operator.return_binary_dict() and next_char != MINUS)
+                ):
+                    raise InvalidExpression(f"'{next_char}' after left unary operator '{char}' is invalid")
+            i += 1
+
+        return True
+
+    def Validate(self) -> bool:
+        return (
+                self._check_empty(self.text)
+                and self._check_spaces_and_tabs(self.text)
+                and self._char_valid(self.text, self.operator_dict)
+                and self._check_multiple_dots(self.text)
+                and self._check_parenthesis(self.text, self.operator_dict)
+                and self._check_multiple_tilda(self.text, self.operator_dict)
+                and self._check_tilda_placement(self.text,)
+                and self._binary_operators(self.text)
+                and self._check_right_unary(self.text)
+                and self._check_left_unary(self.text)
+        )
+
+

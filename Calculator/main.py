@@ -3,6 +3,7 @@ from Parser import Parser
 from calculator import calculator
 from const_operators import *
 from exceptions import *
+from validation import Validation as valid
 
 
 
@@ -11,6 +12,11 @@ class Main:
         self.text = text
 
     operator_dict = Operator_Dict
+
+    def Validate(self) -> bool:
+        validation = valid(self.text, self.operator_dict)
+        validated = validation.Validate()
+        return validated
 
     def Lexer(self) -> list[int]:
         lexer = Lexer(self.text, self.operator_dict)
@@ -23,6 +29,7 @@ class Main:
         return self.text
 
     def run_calculator(self):
+        self.Validate()
         self.Parser()
         token_list = self.Lexer()
         calc = calculator(self.text, token_list)
