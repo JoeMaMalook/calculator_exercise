@@ -7,7 +7,7 @@ from left_unary_operators import LeftUnaryOperators
 
 class Validation:
     def __init__(self, text, operator_dict):
-        self.text = text
+        self.text = text.strip()
         self.operator_dict = operator_dict
 
     @staticmethod
@@ -18,17 +18,6 @@ class Validation:
             raise InvalidExpressionException("Empty text")
         else:
             return True
-
-    @staticmethod
-    def _check_spaces_and_tabs(text: str) -> bool:
-        #checks the input for tabs and spaces
-        # and raises an exception if needed
-        for char in text:
-            if char in '\t':
-                raise InvalidExpressionException(
-                    "Spaces and tabs are not allowed"
-                )
-        return True
 
     @staticmethod
     def _check_multiple_dots(text: str) -> bool:
@@ -290,7 +279,6 @@ class Validation:
         #and there are no errors
         return (
                 self._check_empty(self.text)
-                and self._check_spaces_and_tabs(self.text)
                 and self._char_valid(self.text, self.operator_dict)
                 and self._check_multiple_dots(self.text)
                 and self._check_parenthesis(self.text, self.operator_dict)

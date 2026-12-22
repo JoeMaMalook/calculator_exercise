@@ -12,7 +12,7 @@ from validation import Validation as valid
 
 class Main:
     def __init__(self, text):
-        self.text = text
+        self.text = "".join(text.split())
 
     operator_dict = Operator_Dict
 
