@@ -12,6 +12,8 @@ class Validation:
 
     @staticmethod
     def _check_empty(text: str) -> bool:
+        #checks if the input is empty
+        # and raises an exception if needed
         if text == "":
             raise InvalidExpressionException("Empty text")
         else:
@@ -19,6 +21,8 @@ class Validation:
 
     @staticmethod
     def _check_spaces_and_tabs(text: str) -> bool:
+        #checks the input for tabs and spaces
+        # and raises an exception if needed
         for char in text:
             if char in '\t':
                 raise InvalidExpressionException(
@@ -28,6 +32,8 @@ class Validation:
 
     @staticmethod
     def _check_multiple_dots(text: str) -> bool:
+        #checks for illegal placement of decimal points
+        # and raises an exception if needed
         has_dot = False
         i = 0
         while i < len(text):
@@ -53,11 +59,11 @@ class Validation:
 
     @staticmethod
     def _char_valid(text: str, operator_dict) -> bool:
+        #checks if all the chars in the input are legal
         for char in text:
             if not (
                 char in operator_dict
                 or char in "0123456789."
-                or char in (const.OPEN_PAREN, const.CLOSE_PAREN)
             ):
                 raise InvalidExpressionException(
                     f"Invalid character: '{char}'"
@@ -66,6 +72,9 @@ class Validation:
 
     @staticmethod
     def _check_parenthesis(text: str, operator_dict) -> bool:
+        #check for illegal use of parenthesis such as
+        #closed parenthesis without a pair or vise versa
+        #and an empty expression inside a parenthesis
         count = 0
         i = 0
         while i < len(text):
@@ -108,6 +117,7 @@ class Validation:
 
     @staticmethod
     def _check_multiple_tilda(text: str, operator_dict) -> bool:
+        #checks for multiple tildas in a row
         count = 0
         for char in text:
             if char == const.TILDA:
@@ -122,6 +132,7 @@ class Validation:
 
     @staticmethod
     def _check_tilda_placement(text: str) -> bool:
+        #checks for tilda placement after a unary minus
         flag = False
         i = 0
 
@@ -141,6 +152,7 @@ class Validation:
 
     @staticmethod
     def _before_binary(text: str) -> bool:
+        #checks if whats before an binary operator is legal
         binary_ops = Operator.return_binary_dict()
         right_unary = RightUnaryOperators.return_right_unary_dict()
         i = 0
@@ -162,6 +174,7 @@ class Validation:
 
     @staticmethod
     def _after_binary(text: str) -> bool:
+        # checks if whats after an binary operator is legal
         binary_ops = Operator.return_binary_dict()
         left_unary = LeftUnaryOperators.return_left_unary_dict()
         i = 0
@@ -184,6 +197,7 @@ class Validation:
 
     @staticmethod
     def _binary_operators(text: str) -> bool:
+        #checks if both before binary and after binary are true
         for char in text:
             if (
                 Validation._before_binary(text)
@@ -194,6 +208,8 @@ class Validation:
 
     @staticmethod
     def _check_right_unary(text: str) -> bool:
+        #checks if whats before and after
+        # a right unary operator is legal
         i = 0
         while i < len(text):
             char = text[i]
@@ -231,6 +247,8 @@ class Validation:
 
     @staticmethod
     def _check_left_unary(text: str) -> bool:
+        #checks if whats before and after
+        # a left unary operator is legal
         i = 0
         while i < len(text):
             char = text[i]
@@ -268,6 +286,8 @@ class Validation:
         return True
 
     def Validate(self) -> bool:
+        #checks if all the validation process is ok
+        #and there are no errors
         return (
                 self._check_empty(self.text)
                 and self._check_spaces_and_tabs(self.text)

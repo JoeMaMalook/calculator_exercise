@@ -13,6 +13,7 @@ class Parser:
     @staticmethod
     def unite_numbers(text: list[str],
                       operator_dict: dict[str, int]) -> list[str]:
+        #unites a number to a single cell instead of each char after another
         text = list(text)
         i = 0
         while (i < len(text)):
@@ -70,6 +71,7 @@ class Parser:
 
     def infix_to_postfix(self) -> list[str]:
         # based on shaunting yard algorithm
+        # parses the list from infix to post-fix
         operator_dict = self.operator_dict
 
         postfix = []

@@ -12,6 +12,7 @@ class calculator:
 
     @staticmethod
     def match_operator(operator, result):
+        #matches the operator and calls it. returns either a function or a custom error
         binary_dict = binary.return_binary_dict()
         right_unary_dict = right_unary.return_right_unary_dict()
         left_unary_dict = left_unary.return_left_unary_dict()
@@ -53,6 +54,7 @@ class calculator:
                (f"Unknown operator: {operator}"))
 
     def calculate(self):
+        #calculates an expression from a list using post-fix calculation
         result = []
         i = 0
         while i < len(self.text):

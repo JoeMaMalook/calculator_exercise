@@ -6,6 +6,8 @@ from right_unary_operators import RightUnaryOperators as right_unary
 class MinusPipeline:
     @staticmethod
     def determine_minus(text):
+        #determines which minus is which
+        # (sub minus,unary minus or sign minus) and marks it as needed
         operator_dict = const.Operator_Dict
         result = []
         i = 0

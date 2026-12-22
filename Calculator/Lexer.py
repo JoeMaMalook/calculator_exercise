@@ -4,6 +4,7 @@ class Lexer:
         self.operator_dict = operator_dict
 
     def tokenize(self) -> list[int]:
+        #gives an identical list in size but each slot is his priority
         token_list = []
         for i in self.text:
             if i in self.operator_dict.keys():
