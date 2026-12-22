@@ -31,4 +31,6 @@ Operator_Dict = {
     FACTORIAL: 6,
     HASHTAG: 6,
     SIGN_MINUS: 7,
+    OPEN_PAREN: 7,
+    CLOSE_PAREN: 7
 }

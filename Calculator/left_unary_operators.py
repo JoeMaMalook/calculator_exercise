@@ -3,7 +3,9 @@ from const_operators import *
 class LeftUnaryOperators:
     @staticmethod
     def tilda(op1):
-        op1 = int(op1)
+        op1 = float(op1)
+        if op1.is_integer():
+            return int(op1) *(-1)
         return op1 * (-1)
 
     @staticmethod

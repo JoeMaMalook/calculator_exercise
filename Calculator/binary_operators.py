@@ -1,4 +1,5 @@
 from const_operators import *
+from exceptions import MathErrorException
 
 class Operator:
     @staticmethod
@@ -23,6 +24,8 @@ class Operator:
 
     @staticmethod
     def pow(a , b):
+        if a < 0 and b % 1 != 0:
+            raise MathErrorException("Cannot raise a negative number to a fractional power")
         return a ** b
 
     @staticmethod

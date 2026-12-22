@@ -3,10 +3,9 @@ from const_operators import *
 class RightUnaryOperators:
     @staticmethod
     def factorial(op1):
-        flag = False
+        if op1 < 0 or op1 % 1 != 0:
+            raise ValueError("factorial is not defined for negative or non-integer numbers")
         op1 = int(op1)
-        if op1 < 0:
-            raise ValueError("factorial is not defined for negative numbers")
         if op1 == 0:
             return 1
         total = 1

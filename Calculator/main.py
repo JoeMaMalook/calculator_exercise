@@ -33,7 +33,7 @@ class Main:
         self.Parser()
         token_list = self.Lexer()
         calc = calculator(self.text, token_list)
-        return calc.calculate()
+        return f"solution: {calc.calculate()}"
 
     @staticmethod
     def kelet():
