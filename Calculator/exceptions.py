@@ -1,4 +1,3 @@
-
 class InvalidExpressionException(Exception):
     def __init__(self, message: str = ""):
         self.__message = f"InvalidExpressionException: {message}"
@@ -6,6 +5,7 @@ class InvalidExpressionException(Exception):
 
     def get_message(self):
         return self.__message
+
 
 class StopCalculatorException(Exception):
     def __init__(self, message: str = ''):

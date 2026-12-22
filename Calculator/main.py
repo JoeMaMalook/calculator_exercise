@@ -1,14 +1,17 @@
 from Lexer import Lexer
 from Parser import Parser
 from calculator import calculator
-from const_operators import *
-from exceptions import *
+from const_operators import Operator_Dict
+from exceptions import (
+    StopCalculatorException,
+    InvalidExpressionException,
+    MathErrorException,
+)
 from validation import Validation as valid
 
 
-
 class Main:
-    def __init__(self,text):
+    def __init__(self, text):
         self.text = text
 
     operator_dict = Operator_Dict
@@ -33,20 +36,21 @@ class Main:
         self.Parser()
         token_list = self.Lexer()
         calc = calculator(self.text, token_list)
-        return f"solution: {calc.calculate()}"
+        return calc.calculate()
 
     @staticmethod
     def kelet():
         kelet = str(input("tagil:"))
         return kelet
 
+
 if __name__ == "__main__":
     while True:
         try:
             targil = input("tagil: ")
             result = Main(targil).run_calculator()
-            print(result)
-        except KeyboardInterrupt as err:
+            print(f"solution: {result}")
+        except KeyboardInterrupt:
             print(f"\n{StopCalculatorException("USER EXITED CALCULATOR")}")
             break
 

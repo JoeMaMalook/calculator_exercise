@@ -1,10 +1,13 @@
-from const_operators import *
+import const_operators as const
+
 
 class RightUnaryOperators:
     @staticmethod
     def factorial(op1):
         if op1 < 0 or op1 % 1 != 0:
-            raise ValueError("factorial is not defined for negative or non-integer numbers")
+            raise ValueError(
+                "factorial is not defined for negative or non-integer numbers"
+            )
         op1 = int(op1)
         if op1 == 0:
             return 1
@@ -24,7 +27,7 @@ class RightUnaryOperators:
         if original < 0:
             op1[0] = 0
             for i in op1:
-                if i == DOT:
+                if i == const.DOT:
                     continue
                 else:
                     result += float(i)
@@ -33,7 +36,7 @@ class RightUnaryOperators:
             return result * (-1)
         else:
             for i in op1:
-                if i == DOT:
+                if i == const.DOT:
                     continue
                 else:
                     result += float(i)
@@ -41,9 +44,8 @@ class RightUnaryOperators:
                 result = int(result)
             return result
 
-
     @staticmethod
     def return_right_unary_dict():
-        right_unary_dict = {FACTORIAL: RightUnaryOperators.factorial,
-                            HASHTAG: RightUnaryOperators.hashtag}
+        right_unary_dict = {const.FACTORIAL: RightUnaryOperators.factorial,
+                            const.HASHTAG: RightUnaryOperators.hashtag}
         return right_unary_dict

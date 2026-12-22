@@ -1,4 +1,4 @@
-from const_operators import *
+import const_operators as const
 
 
 class MinusVariations:
@@ -12,15 +12,15 @@ class MinusVariations:
 
     @staticmethod
     def unary_minus():
-        return UNARY_MINUS
+        return const.UNARY_MINUS
 
     @staticmethod
     def sign_minus():
-        return SIGN_MINUS
+        return const.SIGN_MINUS
 
     @staticmethod
     def return_minus_variations_dict():
         return {
-            UNARY_MINUS: MinusVariations.calc_unary_minus,
-            SIGN_MINUS: MinusVariations.calc_sign_minus,
+            const.UNARY_MINUS: MinusVariations.calc_unary_minus,
+            const.SIGN_MINUS: MinusVariations.calc_sign_minus,
         }

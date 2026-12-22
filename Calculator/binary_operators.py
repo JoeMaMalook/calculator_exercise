@@ -1,66 +1,67 @@
-from const_operators import *
+import const_operators as const
 from exceptions import MathErrorException
+
 
 class Operator:
     @staticmethod
-    def add(a , b):
-        return a + b
+    def add(op1, op2):
+        return op1 + op2
 
     @staticmethod
-    def sub(a , b):
-        return a - b
+    def sub(op1, op2):
+        return op1 - op2
 
     @staticmethod
-    def mul(a , b):
-        return a * b
+    def mul(op1, op2):
+        return op1 * op2
 
     @staticmethod
-    def div(a , b):
-        return a / b
+    def div(op1, op2):
+        return op1 / op2
 
     @staticmethod
-    def mod(a , b):
-        return a % b
+    def mod(op1, op2):
+        return op1 % op2
 
     @staticmethod
-    def pow(a , b):
-        if a < 0 and b % 1 != 0:
-            raise MathErrorException("Cannot raise a negative number to a fractional power")
-        return a ** b
+    def pow(op1, op2):
+        if op1 < 0 and op2 % 1 != 0:
+            raise MathErrorException(
+                "Cannot raise a negative number to a fractional power"
+            )
+        return op1 ** op2
 
     @staticmethod
-    def max(a , b):
-        if a > b:
-            return a
-        elif a < b:
-            return b
+    def max(op1, op2):
+        if op1 > op2:
+            return op1
+        elif op1 < op2:
+            return op2
         else:
-            return a
+            return op1
 
     @staticmethod
-    def min(a , b):
-        if a < b:
-            return a
-        elif a > b:
-            return b
+    def min(op1, op2):
+        if op1 < op2:
+            return op1
+        elif op1 > op2:
+            return op2
         else:
-            return a
+            return op1
 
     @staticmethod
-    def avg(a , b):
-        return (a + b) / 2.0
-
+    def avg(op1, op2):
+        return (op1 + op2) / 2.0
 
     @staticmethod
     def return_binary_dict():
-        binary_dict = {PLUS: Operator.add,
-                       MINUS: Operator.sub,
-                       MUL: Operator.mul,
-                       DIV: Operator.div,
-                       MOD: Operator.mod,
-                       POW: Operator.pow,
-                       MAX: Operator.max,
-                       MIN: Operator.min,
-                       AVG: Operator.avg,}
+        binary_dict = {const.PLUS: Operator.add,
+                       const.MINUS: Operator.sub,
+                       const.MUL: Operator.mul,
+                       const.DIV: Operator.div,
+                       const.MOD: Operator.mod,
+                       const.POW: Operator.pow,
+                       const.MAX: Operator.max,
+                       const.MIN: Operator.min,
+                       const.AVG: Operator.avg, }
         return binary_dict
-
