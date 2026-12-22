@@ -42,10 +42,16 @@ class Main:
 
 if __name__ == "__main__":
     while True:
-        targil = Main.kelet()
         try:
+            targil = input("tagil: ")
             result = Main(targil).run_calculator()
-            print(f"solution: {result}")
-
+            print(result)
         except KeyboardInterrupt as err:
-            raise StopCalculatorException()
+            print(f"\n{StopCalculatorException("USER EXITED CALCULATOR")}")
+            break
+
+        except ZeroDivisionError:
+            print("cannot divide by zero")
+
+        except (InvalidExpressionException, MathErrorException) as err:
+            print(err.get_message())

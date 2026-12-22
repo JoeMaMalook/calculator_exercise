@@ -1,7 +1,7 @@
 from const_operators import *
 from minus_variations import MinusVariations
 from right_unary_operators import RightUnaryOperators as right_unary
-from Operations import Operator
+from binary_operators import Operator
 
 
 class MinusPipeline:

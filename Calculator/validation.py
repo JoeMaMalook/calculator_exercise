@@ -1,6 +1,6 @@
 from const_operators import *
-from Operations import Operator
-from exceptions import *
+from binary_operators import Operator
+from exceptions import InvalidExpressionException, MathErrorException
 from right_unary_operators import RightUnaryOperators
 from left_unary_operators import LeftUnaryOperators
 
@@ -12,15 +12,15 @@ class Validation:
     @staticmethod
     def _check_empty(text: str) -> bool:
         if text == "":
-            raise InvalidExpression("Empty text")
+            raise InvalidExpressionException("Empty text")
         else:
             return True
 
     @staticmethod
     def _check_spaces_and_tabs(text:str) -> bool:
         for char in text:
-            if char == " ":
-                return False
+            if char in '\t':
+                raise InvalidExpressionException("Spaces and tabs are not allowed")
         return True
 
     @staticmethod
@@ -31,14 +31,14 @@ class Validation:
             char = text[i]
             if char == DOT:
                 if has_dot:
-                    raise InvalidExpression("A number cannot have multiple decimal dots")
+                    raise InvalidExpressionException("A number cannot have multiple decimal dots")
                 has_dot = True
                 prev_char = text[i - 1] if i > 0 else None
                 next_char = text[i + 1] if i + 1 < len(text) else None
                 if (prev_char is None or prev_char not in "0123456789") and (
                         next_char is None or next_char not in "0123456789"
                 ):
-                    raise InvalidExpression("only decimal point is invalid")
+                    raise InvalidExpressionException("only decimal point is invalid")
             elif char not in "0123456789":
                 has_dot = False
             i += 1
@@ -47,15 +47,13 @@ class Validation:
 
     @staticmethod
     def _char_valid(text: str, operator_dict) -> bool:
-        flag = True
         for char in text:
-            if not( char in operator_dict or char in "0123456789."):
-                flag = False
-        return flag
+            if not( char in operator_dict or char in "0123456789." or char in (OPEN_PAREN, CLOSE_PAREN)):
+                raise InvalidExpressionException(f"Invalid character: '{char}'")
+        return True
 
     @staticmethod
     def _check_parenthesis(text: str, operator_dict) -> bool:
-        flag = True
         count = 0
         i = 0
         while i < len(text):
@@ -63,39 +61,32 @@ class Validation:
             next_char = text[i + 1] if i + 1 < len(text) else None
             if text[i] == OPEN_PAREN:
                 count += 1
-                if prev_char in "0123456789." or prev_char == CLOSE_PAREN:
+                if prev_char is not None and (prev_char in "0123456789." or prev_char == CLOSE_PAREN):
                     raise MathErrorException("cannot have an opening parenthesis without an operator before")
             elif text[i] == CLOSE_PAREN:
-                if next_char in "0123456789." or next_char == OPEN_PAREN:
+                if next_char is not None and (next_char in "0123456789." or next_char == OPEN_PAREN):
                     raise MathErrorException("cannot have a closing parenthesis without an operator before")
                 if count == 0:
-                    flag = False
-                else:
-                    count -= 1
+                    raise InvalidExpressionException("Unmatched closing parenthesis ')'")
                 if prev_char == OPEN_PAREN:
                     raise MathErrorException("cannot have an empty parenthesis")
-            i +=1
-        if count == 0:
-            return flag
-        else:
-            flag = False
-            return flag
+                count -= 1
+            i += 1
+        if count != 0:
+            raise InvalidExpressionException("Unclosed opening parenthesis '('")
+        return True
 
     @staticmethod
     def _check_multiple_tilda(text: str, operator_dict) -> bool:
-        flag = True
         count = 0
         for char in text:
-            if char == TILDA and count == 0:
+            if char == TILDA:
                 count += 1
-            elif char == TILDA and count > 0:
-                flag = False
-                break
-            if char in "0123456789.":
-                count = 0
+                if count > 1:
+                    raise InvalidExpressionException("Multiple tildas in a row are invalid")
             else:
                 count = 0
-        return flag
+        return True
 
     @staticmethod
     def _check_tilda_placement(text: str) -> bool:
@@ -106,7 +97,7 @@ class Validation:
             if text[i] == MINUS and (i == 0 or text[i - 1] == OPEN_PAREN or flag):
                 flag = True
             elif text[i] == TILDA and flag:
-                raise InvalidExpression("Tilda cannot come after an unary minus")
+                raise InvalidExpressionException("Tilda cannot come after an unary minus")
             else:
                 flag = False
             i += 1
@@ -126,7 +117,7 @@ class Validation:
                         or prev_char == CLOSE_PAREN
                         or prev_char in right_unary
                 ):
-                    raise InvalidExpression(f"'{prev_char}' before binary operator '{char}' is invalid")
+                    raise InvalidExpressionException(f"'{prev_char}' before binary operator '{char}' is invalid")
             i += 1
         return True
 
@@ -145,19 +136,19 @@ class Validation:
                         or next_char in left_unary
                         or next_char == MINUS
                 ):
-                    raise InvalidExpression(f"'{next_char}' after binary operator '{char}' is invalid")
+                    raise InvalidExpressionException(f"'{next_char}' after binary operator '{char}' is invalid")
             i += 1
         return True
 
     @staticmethod
-    def _binary_operators(text: str, operator_dict) -> bool:
+    def _binary_operators(text: str) -> bool:
         for char in text:
             if Validation._before_binary(text) and Validation._after_binary(text):
                 return True
         return False
 
     @staticmethod
-    def _check_right_unary(text: str, operator_dict=None) -> bool:
+    def _check_right_unary(text: str) -> bool:
         i = 0
         while i < len(text):
             char = text[i]
@@ -170,14 +161,14 @@ class Validation:
                         or prev_char in Operator.return_binary_dict()
                         or prev_char in LeftUnaryOperators.return_left_unary_dict()
                 ):
-                    raise InvalidExpression(f"'{prev_char}' before right unary operator '{char}' is invalid")
+                    raise InvalidExpressionException(f"'{prev_char}' before right unary operator '{char}' is invalid")
 
                 if next_char is not None and (
                         next_char in "0123456789."
                         or next_char == OPEN_PAREN
                         or next_char in LeftUnaryOperators.return_left_unary_dict()
                 ):
-                    raise InvalidExpression(f"'{next_char}' after right unary operator '{char}' is invalid")
+                    raise InvalidExpressionException(f"'{next_char}' after right unary operator '{char}' is invalid")
 
             i += 1
 
@@ -196,14 +187,14 @@ class Validation:
                         or prev_char == CLOSE_PAREN
                         or prev_char in RightUnaryOperators.return_right_unary_dict()
                 ):
-                    raise InvalidExpression(f"'{prev_char}' before left unary operator '{char}' is invalid")
+                    raise InvalidExpressionException(f"'{prev_char}' before left unary operator '{char}' is invalid")
                 if (
                         next_char is None
                         or next_char == CLOSE_PAREN
                         or next_char in RightUnaryOperators.return_right_unary_dict()
                         or (next_char in Operator.return_binary_dict() and next_char != MINUS)
                 ):
-                    raise InvalidExpression(f"'{next_char}' after left unary operator '{char}' is invalid")
+                    raise InvalidExpressionException(f"'{next_char}' after left unary operator '{char}' is invalid")
             i += 1
 
         return True
@@ -221,5 +212,3 @@ class Validation:
                 and self._check_right_unary(self.text)
                 and self._check_left_unary(self.text)
         )
-
-

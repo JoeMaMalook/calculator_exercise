@@ -1,20 +1,17 @@
 
-class InvalidExpression(Exception):
-    def __init__(self, message : str = ''):
-        self.__message = f"InvalidExpression{message}"
+class InvalidExpressionException(Exception):
+    def __init__(self, message: str = ""):
+        self.__message = f"InvalidExpressionException: {message}"
         super().__init__(self.__message)
 
-    def get_message(self) -> str:
+    def get_message(self):
         return self.__message
 
-
-class StopCalculatorException(KeyboardInterrupt):
-    def __init__(self, message : str = ''):
-        self.__message = f"StopCalculatorException{message}"
-
-class MathErrorException(InvalidExpression):
-    def __init__(self, message : str = ''):
-        self.__message = f"MathErrorException{message}"
+class StopCalculatorException(Exception):
+    def __init__(self, message: str = ''):
+        super().__init__(f"StopCalculatorException: {message}")
 
 
-
+class MathErrorException(InvalidExpressionException):
+    def __init__(self, message: str = ''):
+        super().__init__(f"MathErrorException: {message}")
